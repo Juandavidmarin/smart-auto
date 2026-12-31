@@ -981,6 +981,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
 .ss-tag.motor{ background:transparent; font-variant-numeric:tabular-nums; }
 .ss-tags{ display:flex; gap:4px; flex-shrink:0; }
 .car-slot:not(:last-child) .btn-remove-slot{display:none}
+.sug-aviso{background:#FFF4D6;color:#5C4300 !important;border-left:3px solid #E0A800;padding:8px 10px;border-radius:6px;margin-top:6px}
 .res-acciones{display:flex;flex-wrap:wrap;gap:10px}
 .comp-summary-table.n4{min-width:980px}
 .comp-summary-table.n5{min-width:1160px}
@@ -1032,13 +1033,13 @@ select:disabled{opacity:0.5;cursor:not-allowed}
           </div>
           <div class="hct-row">
             <div class="hct-cell">SOAT + seguro / año</div>
-            <div class="hct-cell val">$2.940.000</div>
-            <div class="hct-cell val">$2.190.000</div>
+            <div class="hct-cell val">$2.950.000</div>
+            <div class="hct-cell val">$2.240.000</div>
           </div>
           <div class="hct-row">
             <div class="hct-cell">Impuesto vehicular / año</div>
-            <div class="hct-cell val">$685.000</div>
-            <div class="hct-cell val">$669.000</div>
+            <div class="hct-cell val">$688.000</div>
+            <div class="hct-cell val">$689.000</div>
           </div>
           <div class="hct-row">
             <div class="hct-cell">Gasolina + mantenimiento / año</div>
@@ -1047,13 +1048,13 @@ select:disabled{opacity:0.5;cursor:not-allowed}
           </div>
           <div class="hct-row">
             <div class="hct-cell">Reventa estimada</div>
-            <div class="hct-cell val" style="color:var(--lime)">$41.500.000</div>
-            <div class="hct-cell val" style="color:var(--lime)">$34.400.000</div>
+            <div class="hct-cell val" style="color:var(--lime)">$43.400.000</div>
+            <div class="hct-cell val" style="color:var(--lime)">$37.200.000</div>
           </div>
           <div class="hct-row total-row">
             <div class="hct-cell">Costo neto real</div>
-            <div class="hct-cell val">$63.900.000</div>
-            <div class="hct-cell val">$59.300.000<span class="hct-winner">−$4.6M</span></div>
+            <div class="hct-cell val">$62.100.000</div>
+            <div class="hct-cell val">$56.900.000<span class="hct-winner">−$5.1M</span></div>
           </div>
         </div>
       </div>
@@ -1199,7 +1200,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
         <div class="detail-table-wrapper">
           <div class="detail-scroll"><table class="detail-table" id="detail-table"></table></div>
         </div>
-        <p class="detail-note">* Revisión técnico-mecánica anual obligatoria para vehículos con más de 5 años desde matrícula. Gasolina con corriente a $16,000/gal. Impuesto sobre avalúo oficial, Decreto 1457/2025. Reventa según la marca en los primeros cinco años y 7 % anual después, contrastada con precios publicados de usados, en pesos de hoy. Valores estimados con fines informativos.</p>
+        <p class="detail-note">* Revisión técnico-mecánica anual obligatoria para vehículos con más de 5 años desde matrícula. Gasolina con corriente a $16,000/gal. Impuesto sobre avalúo oficial, Decreto 1457/2025. Reventa según el modelo, la edad y el tipo de carro, ajustada con precios publicados de usados, en pesos de hoy. Valores estimados con fines informativos.</p>
       </div>
     </div>
   </div>
@@ -1249,17 +1250,17 @@ select:disabled{opacity:0.5;cursor:not-allowed}
       <div class="sponsored-card featured">
         <div class="sponsored-tag">Referencia premium</div>
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">Q3</span></div>
-        <div><div class="sc-name">Audi Q3</div><div class="sc-sub">Campero SUV · 1.4T · 2018 · Usado</div><div class="sc-price">$80,000,000</div><div class="sc-metrics"><span class="scm">40 km/gal</span><span class="scm">Mant. alto</span><span class="scm">Premium</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$100,000,000</div></div>
+        <div><div class="sc-name">Audi Q3</div><div class="sc-sub">Campero SUV · 1.4T · 2018 · Usado</div><div class="sc-price">$80,000,000</div><div class="sc-metrics"><span class="scm">40 km/gal</span><span class="scm">Mant. alto</span><span class="scm">Premium</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$100,700,000</div></div>
         <button class="btn-car" onclick="loadExample('q3')">Analizar este carro</button>
       </div>
       <div class="sponsored-card">
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">M2</span></div>
-        <div><div class="sc-name">Mazda 2</div><div class="sc-sub">Automóvil · 1.5L · 2013 · Usado</div><div class="sc-price">$30,000,000</div><div class="sc-metrics"><span class="scm">44 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Confiable</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$44,400,000</div></div>
+        <div><div class="sc-name">Mazda 2</div><div class="sc-sub">Automóvil · 1.5L · 2013 · Usado</div><div class="sc-price">$30,000,000</div><div class="sc-metrics"><span class="scm">44 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Confiable</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$43,500,000</div></div>
         <button class="btn-car" onclick="loadExample('mazda2')">Analizar este carro</button>
       </div>
       <div class="sponsored-card">
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">ON</span></div>
-        <div><div class="sc-name">Chevrolet Onix</div><div class="sc-sub">Automóvil · 1.0T · 2022 · Usado</div><div class="sc-price">$58,000,000</div><div class="sc-metrics"><span class="scm">52 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Más vendido</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$64,300,000</div></div>
+        <div><div class="sc-name">Chevrolet Onix</div><div class="sc-sub">Automóvil · 1.0T · 2022 · Usado</div><div class="sc-price">$58,000,000</div><div class="sc-metrics"><span class="scm">52 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Más vendido</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$62,400,000</div></div>
         <button class="btn-car" onclick="loadExample('onix')">Analizar este carro</button>
       </div>
     </div>
@@ -1844,7 +1845,7 @@ function precioSugerido(marca, modelo, anio, tipo) {
   if (!cascada || !marca || !modelo || !anio) return null;
   const dat = getAvaluo(marca, modelo, String(Math.min(parseInt(anio), TABLA_ANIO_MAX)));
   if (!dat || dat.anioRef) return null;   // sin avalúo de ese año exacto no se sugiere nada
-  const premium = DEVAL_MULT[marca.toUpperCase()] === 1.0 && parseInt(anio) <= TABLA_ANIO_MAX;
+  const premium = MARCAS_PREMIUM.includes(marca.toUpperCase()) && parseInt(anio) <= TABLA_ANIO_MAX;
   return Math.round(dat.precio * (premium ? REL_PREMIUM_USADO : REL_MERCADO_AVALUO) * (tipo === 'nuevo' ? REL_NUEVO_USADO : 1) / 100000) * 100000;
 }
 function precioEscrito(inp) { inp.dataset.sugerido = ''; fmtMoney(inp); mostrarSugerencia(inp); }
@@ -1852,7 +1853,8 @@ function mostrarSugerencia(inp) {
   const caja = inp.closest('.sl-field');
   let h = caja.querySelector('.sug-hint');
   if (!h) { h = document.createElement('div'); h.className = 'avaluo-hint sug-hint'; inp.closest('.input-money').after(h); }
-  h.textContent = inp.dataset.sugerido ? 'Precio sugerido, es un estimado. Cámbialo si ya sabes cuánto piden.' : '';
+  h.classList.toggle('sug-aviso', !!inp.dataset.sugerido);
+  h.textContent = inp.dataset.sugerido ? 'Este precio lo estimamos a partir del avalúo oficial. Escribe el precio real que te piden y el resultado será mucho más preciso.' : '';
 }
 function sugerirPrecio(idx) {
   const inp = document.querySelector(`#slot-${idx} .sl-precio`);
@@ -1933,49 +1935,48 @@ function getAvaluo(marca, linea, anio) {
 // ── Parámetros estimados por tipo de vehículo ───────────────
 
 // ── Reventa ──────────────────────────────────────────────────
-// Años 1 a 5: curva base × multiplicador de la marca. Desde el año 6: 7 % anual para todas,
-// porque en los precios publicados la marca ya no marca una diferencia clara. En pesos de hoy.
-// Ajustado con precios promedio de CarPredict (dic 2026): error típico 4 % en 13 modelos nuevos y 6 % en 21 usados,
-// medido sobre los mismos modelos usados para ajustar. Europeas premium: solo 2 modelos.
-// Sin contrastar todavía: marcas chinas.
-const REVENTA_TASA_MADURA = 0.07;
-function _tasaDevalBase(anoEnCiclo) {
-  if (anoEnCiclo <= 1) return 0.15;
-  if (anoEnCiclo === 2) return 0.12;
-  if (anoEnCiclo === 3) return 0.10;
-  if (anoEnCiclo === 4) return 0.08;
-  if (anoEnCiclo === 5) return 0.06;
-  return null; // desde el año 6 manda REVENTA_TASA_MADURA
+// Pérdida anual (tasa logarítmica) = edad + tipo de carro + corrección propia del modelo. En pesos de hoy.
+// Ajustada por mínimos cuadrados regularizados con promedios publicados por año modelo: 49 modelos, dic 2026.
+// Comprobada prediciendo pares de años que el ajuste no vio (400 casos, 44 modelos): error medio 7 % con
+// corrección propia y 8 % sin ella; la regla anterior daba 10 %. Sin datos suficientes: marcas chinas y eléctricos.
+const MARCAS_PREMIUM = ['AUDI','BMW','MERCEDES BENZ','MERCEDES-BENZ','PORSCHE','LAND ROVER','VOLVO','JAGUAR'];
+const REVENTA_MODELO = [   // [marca, referencia, corrección anual]; negativa = conserva mejor que su grupo
+  ['TOYOTA',/^COROLLA(?! CROSS)/,-0.0064],['TOYOTA',/^FORTUNER/,-0.0075],['TOYOTA',/^HILUX/,-0.0070],
+  ['TOYOTA',/RAV ?4/,0.0158],['TOYOTA',/PRADO/,0.0061],
+  ['MAZDA',/^3\b/,0.0001],['MAZDA',/^2\b/,0.0038],['MAZDA',/^CX-?5\b/,-0.0108],['MAZDA',/^CX-?30\b/,-0.0134],
+  ['HONDA',/^CR-?V/,0.0005],['SUZUKI',/^SWIFT/,0.0037],['SUZUKI',/^VITARA/,-0.0330],['SUBARU',/FORESTER/,0.0044],
+  ['NISSAN',/VERSA/,0.0103],['NISSAN',/MARCH/,-0.0022],['NISSAN',/QASHQAI/,-0.0045],['NISSAN',/FRONTIER/,0.0175],
+  ['KIA',/PICANTO/,-0.0100],['KIA',/SPORTAGE/,-0.0064],['KIA',/^RIO\b/,0.0081],['HYUNDAI',/TUCSON/,-0.0073],
+  ['CHEVROLET',/^ONIX/,-0.0033],['CHEVROLET',/^TRACKER/,-0.0064],['CHEVROLET',/^SPARK GT/,-0.0184],['CHEVROLET',/CAPTIVA/,0.0101],
+  ['RENAULT',/^DUSTER(?!.*OROCH)/,-0.0135],['RENAULT',/^LOGAN/,0.0017],['RENAULT',/^SANDERO/,-0.0039],['RENAULT',/KOLEOS/,0.0095],
+  ['FORD',/ESCAPE/,0.0090],['FORD',/EXPLORER/,0.0162],['PEUGEOT',/3008/,-0.0046],
+  ['VOLKSWAGEN',/JETTA/,0.0016],['VOLKSWAGEN',/\bGOL\b/,-0.0063],['VOLKSWAGEN',/TIGUAN/,-0.0008],
+  ['AUDI',/^Q3\b/,-0.0142],['AUDI',/^Q5\b/,0.0008],['AUDI',/^A3\b/,-0.0179],
+  ['BMW',/\bX1\b/,-0.0166],['BMW',/\bX3\b/,0.0088],['BMW',/^3[1-4]\d/,0.0024],
+  ['MERCEDES BENZ',/\bGLA/,-0.0045],['MERCEDES BENZ',/^C ?\d{2,3}/,0.0008],['VOLVO',/XC ?60/,0.0143],
+];
+const SEDAN_MEDIANO_RE = /^3\b|COROLLA|JETTA|CERATO|\bK3\b|SENTRA|CIVIC|CRUZE|OPTRA|ELANTRA|FOCUS|MEGANE|FLUENCE|LANCER|IMPREZA|GOLF|VENTO|\b[34]08\b/;
+function grupoReventa(marca, linea, cc, esSUV, esPickup) {
+  if (MARCAS_PREMIUM.includes(marca)) return 'premium';
+  if (esPickup) return 'pickup';
+  if (!esSUV && (parseInt(cc) || 1600) <= 1650 && !SEDAN_MEDIANO_RE.test(linea)) return 'pequeno';
+  return 'resto';
 }
-
-const DEVAL_MULT = {
-  // Europeas premium: base
-  AUDI: 1.0, BMW: 1.0, 'MERCEDES BENZ': 1.0, 'MERCEDES-BENZ': 1.0,
-  PORSCHE: 1.0, 'LAND ROVER': 1.0, VOLVO: 1.0, JAGUAR: 1.0,
-  // Chinas/emergentes
-  CHERY: 0.85, JAC: 0.85, 'GREAT WALL MOTOR': 0.85, GEELY: 0.85,
-  BYD: 0.85, MG: 0.85, HAVAL: 0.85, JETOUR: 0.85,
-  // Europeas masivas / populares en Colombia
-  VOLKSWAGEN: 0.70, RENAULT: 0.70, PEUGEOT: 0.70, CITROEN: 0.70,
-  FIAT: 0.70, FORD: 0.70, CHEVROLET: 0.65, NISSAN: 0.65,
-  // Coreanas: buena retención
-  KIA: 0.55, HYUNDAI: 0.55,
-  // Japonesas: 0.55 según precios publicados (dic 2026). Pierden menos que populares y europeas
-  TOYOTA: 0.55, HONDA: 0.55, MAZDA: 0.55, SUZUKI: 0.55,
-  SUBARU: 0.55, MITSUBISHI: 0.55, ISUZU: 0.55,
-};
-const DEVAL_MULT_DEFAULT = 0.65;
-
-function calcularReventa(precioBase, marca, anosProyeccion, anioModelo) {
-  const anioActual = new Date().getFullYear();
-  const edadActual = Math.max(0, anioActual - parseInt(anioModelo || anioActual));
-  const mult = DEVAL_MULT[marca.toUpperCase()] || DEVAL_MULT_DEFAULT;
-  let valor = precioBase;
-  for (let y = 1; y <= anosProyeccion; y++) {
-    const base = _tasaDevalBase(edadActual + y);   // posición en la vida del carro ese año
-    valor *= 1 - (base === null ? REVENTA_TASA_MADURA : base * mult);
-  }
-  return Math.round(Math.max(valor, precioBase * 0.15)); // piso del 15%
+function _tasaReventa(edad, grupo) {   // pérdida del año en que el carro llega a esa edad
+  let k = 0.0823 - (edad <= 1 ? 0.0227 : 0) - (edad <= 3 ? 0.0171 : 0) + (edad > 10 ? 0.0008 : 0) - (edad > 14 ? 0.0068 : 0);
+  if (grupo === 'premium') k += edad > 9 ? 0.0020 : 0.0303;
+  if (grupo === 'pequeno') k -= edad > 9 ? 0.0180 : 0.0219;
+  if (grupo === 'pickup')  k -= 0.0083;
+  return k;
+}
+function calcularReventa(precioBase, anosProyeccion, c) {   // c: {marca, linea, anio, grupo, nuevo}
+  const edad = Math.max(0, new Date().getFullYear() - parseInt(c.anio));
+  const marca = c.marca.toUpperCase(), linea = c.linea.toUpperCase();
+  const propio = (REVENTA_MODELO.find(([m, re]) => m === marca && re.test(linea)) || [0, 0, 0])[2];
+  let k = 0;
+  for (let y = 1; y <= anosProyeccion; y++) k += _tasaReventa(edad + y, c.grupo) + propio;
+  const salida = c.nuevo && anosProyeccion > 0 ? 1 / REL_NUEVO_USADO : 1;   // lo que pierde un 0 km al salir del concesionario
+  return Math.round(precioBase * Math.max(0.15, Math.exp(-k) * salida));    // piso del 15 %
 }
 
 function devalAnualPromedio(precioBase, reventa, anos) {
@@ -2106,12 +2107,15 @@ function calcular(c) {
   const TECNO_PRECIO = 340000; // Tarifa promedio 2026 carros livianos (Supertransporte)
   const edadActual = new Date().getFullYear() - parseInt(anio);
   const desgloseAnual = [];
+  const catRev = (av||avCat)?.cat;
+  const datosRev = { marca, linea, anio, nuevo: tipo === 'nuevo',
+    grupo: grupoReventa(marca.toUpperCase(), linea.toUpperCase(), cc, soatCat === 'campero_suv', p.tipo === 'pickup' || catRev === 'doble_cabina') };
   for (let y=1;y<=anosCalc;y++) {
     const edadEnAnoY = tipo === 'nuevo' ? y : edadActual + y;
     const aplicaTecno = edadEnAnoY > 5;
     const tecno = aplicaTecno ? TECNO_PRECIO : 0;
     // Avalúo del vehículo en el año y (decrece con la curva de reventa)
-    const avaluoY = calcularReventa(avaluoRef, marca, y-1, anio);
+    const avaluoY = calcularReventa(avaluoRef, y-1, { ...datosRev, nuevo: false });
     // Seguro e impuesto se recalculan sobre el avalúo del año
     const factorAvaluo = avaluoRef > 0 ? avaluoY / avaluoRef : 1;
     const seguroY   = Math.round(seguro * Math.max(factorAvaluo, 0.55));
@@ -2129,7 +2133,7 @@ function calcular(c) {
   const kmEsperado = Math.max(1, edadAnios) * KM_PROMEDIO_ANIO;
   const kmDif = (tipo === 'usado' && km > 0) ? (km - kmEsperado) / 10000 : 0;
   const ajusteKm = kmDif > 0 ? -Math.min(0.12, kmDif * 0.015) : Math.min(0.06, -kmDif * 0.01);
-  const reventa     = Math.round(calcularReventa(precio, marca, anosCalc, anio) * (1 + ajusteKm));
+  const reventa     = Math.round(calcularReventa(precio, anosCalc, datosRev) * (1 + ajusteKm));
   const costoNeto   = totalGast - reventa;
   const devalProm   = devalAnualPromedio(precio, reventa, anosCalc);
   const cdtGanancia = Math.round(precio * (Math.pow(1+defaults.cdtRate,anosCalc)-1));
@@ -2482,7 +2486,7 @@ function renderResultados(res, skipScroll) {
     impuesto: `Impuesto anual sobre el avalúo oficial del carro: 1,5 % hasta $57 M, 2,5 % hasta $129 M y 3,5 % por encima. Los eléctricos pagan máximo 1 %. En Bogotá, eléctricos e híbridos tienen 30 % de descuento y se suman $34.000 de semaforización.`,
     gasolina: `Calculado con ${kmAnioFmt} km al año y gasolina corriente a $16.000 por galón. El rendimiento estimado varía según el motor del vehículo. Puedes cambiar los km/año en Supuestos.`,
     mantenimiento: `Aceite, filtros, frenos, llantas y revisiones del año. Las marcas europeas premium cuestan más por repuestos importados. Los eléctricos cuestan cerca de 45 % menos: no tienen aceite de motor, filtros ni embrague, y gastan menos frenos.`,
-    reventa: `Lo que podrías recibir al vender, en pesos de hoy. En los primeros cinco años depende de la marca: las japonesas y coreanas pierden menos que las europeas premium. Después baja cerca de 7 % por año. En usados también cuenta el kilometraje: más de 12.000 km por año de uso baja el valor y menos lo sube un poco.`,
+    reventa: `Lo que podrías recibir al vender, en pesos de hoy. Depende del modelo, la edad y el tipo de carro: los pequeños pierden menos y las marcas europeas premium pierden más. En usados también cuenta el kilometraje: más de 12.000 km por año de uso baja el valor y menos lo sube un poco.`,
     avaluo: `Valor oficial del Ministerio de Transporte para ese modelo y año; sobre él se cobra el impuesto. Suele estar cerca de 20 % por debajo del precio de mercado.`,
   };;
 
