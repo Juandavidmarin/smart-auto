@@ -983,9 +983,6 @@ select:disabled{opacity:0.5;cursor:not-allowed}
 .car-slot:not(:last-child) .btn-remove-slot{display:none}
 .sug-aviso{background:#FFF4D6;color:#5C4300 !important;border-left:3px solid #E0A800;padding:8px 10px;border-radius:6px;margin-top:6px}
 .res-acciones{display:flex;flex-wrap:wrap;gap:10px}
-.comp-summary-table.n4{min-width:980px}
-.comp-summary-table.n5{min-width:1160px}
-.comp-summary-table.n6{min-width:1340px}
 </style>
 </head>
 <body>
@@ -1033,12 +1030,12 @@ select:disabled{opacity:0.5;cursor:not-allowed}
           </div>
           <div class="hct-row">
             <div class="hct-cell">SOAT + seguro / año</div>
-            <div class="hct-cell val">$2.950.000</div>
+            <div class="hct-cell val">$2.970.000</div>
             <div class="hct-cell val">$2.240.000</div>
           </div>
           <div class="hct-row">
             <div class="hct-cell">Impuesto vehicular / año</div>
-            <div class="hct-cell val">$688.000</div>
+            <div class="hct-cell val">$692.000</div>
             <div class="hct-cell val">$689.000</div>
           </div>
           <div class="hct-row">
@@ -1048,13 +1045,13 @@ select:disabled{opacity:0.5;cursor:not-allowed}
           </div>
           <div class="hct-row">
             <div class="hct-cell">Reventa estimada</div>
-            <div class="hct-cell val" style="color:var(--lime)">$43.400.000</div>
-            <div class="hct-cell val" style="color:var(--lime)">$37.200.000</div>
+            <div class="hct-cell val" style="color:var(--lime)">$44.100.000</div>
+            <div class="hct-cell val" style="color:var(--lime)">$37.100.000</div>
           </div>
           <div class="hct-row total-row">
             <div class="hct-cell">Costo neto real</div>
-            <div class="hct-cell val">$62.100.000</div>
-            <div class="hct-cell val">$56.900.000<span class="hct-winner">−$5.1M</span></div>
+            <div class="hct-cell val">$61.500.000</div>
+            <div class="hct-cell val">$57.000.000<span class="hct-winner">−$4.5M</span></div>
           </div>
         </div>
       </div>
@@ -1065,7 +1062,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
       <div class="cc-header">
         <div>
           <h3 class="cc-title">¿Qué carro estás evaluando?</h3>
-          <p class="cc-subtitle">Empieza con uno solo. Si quieres, agrega otros para compararlos.</p>
+          <p class="cc-subtitle">Empieza con uno solo. Si quieres, compáralo con uno o dos más.</p>
         </div>
       </div>
 
@@ -1150,7 +1147,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
         <h2 class="results-title" id="res-titulo">Comparación de costo total</h2>
       </div>
       <div class="res-acciones"><button class="btn-secondary" onclick="editarBusqueda()">↑ Editar búsqueda</button>
-      <button class="btn-secondary" onclick="editarBusqueda();addCarSlot()">+ Agregar otro carro</button></div>
+      <button class="btn-secondary" id="btn-res-agregar" onclick="editarBusqueda();addCarSlot()">+ Agregar otro carro</button></div>
     </div>
 
     <!-- Toast supuestos -->
@@ -1232,7 +1229,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
       <h2 class="section-title">El precio del carro<br/><em>es solo el comienzo.</em></h2>
     </div>
     <div class="how-grid">
-      <div class="how-card"><span class="how-num">01</span><div class="how-rule"></div><h4>Elige tu carro</h4><p>Uno solo o varios, nuevos o usados. Te sugerimos el precio y tú lo cambias si ya sabes cuánto piden.</p></div>
+      <div class="how-card"><span class="how-num">01</span><div class="how-rule"></div><h4>Elige tu carro</h4><p>Uno solo o hasta tres, nuevos o usados. Te sugerimos el precio y tú lo cambias si ya sabes cuánto piden.</p></div>
       <div class="how-card"><span class="how-num">02</span><div class="how-rule"></div><h4>Calculamos todo</h4><p>SOAT, impuesto vehicular, seguro, gasolina, mantenimiento y devaluación a 5 años con datos oficiales.</p></div>
       <div class="how-card"><span class="how-num">03</span><div class="how-rule"></div><h4>Vs. invertir el dinero</h4><p>Siempre comparamos contra el costo de oportunidad de invertir ese dinero</p></div>
     </div>
@@ -1250,17 +1247,17 @@ select:disabled{opacity:0.5;cursor:not-allowed}
       <div class="sponsored-card featured">
         <div class="sponsored-tag">Referencia premium</div>
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">Q3</span></div>
-        <div><div class="sc-name">Audi Q3</div><div class="sc-sub">Campero SUV · 1.4T · 2018 · Usado</div><div class="sc-price">$80,000,000</div><div class="sc-metrics"><span class="scm">40 km/gal</span><span class="scm">Mant. alto</span><span class="scm">Premium</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$100,700,000</div></div>
+        <div><div class="sc-name">Audi Q3</div><div class="sc-sub">Campero SUV · 1.4T · 2018 · Usado</div><div class="sc-price">$80,000,000</div><div class="sc-metrics"><span class="scm">40 km/gal</span><span class="scm">Mant. alto</span><span class="scm">Premium</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$103,000,000</div></div>
         <button class="btn-car" onclick="loadExample('q3')">Analizar este carro</button>
       </div>
       <div class="sponsored-card">
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">M2</span></div>
-        <div><div class="sc-name">Mazda 2</div><div class="sc-sub">Automóvil · 1.5L · 2013 · Usado</div><div class="sc-price">$30,000,000</div><div class="sc-metrics"><span class="scm">44 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Confiable</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$43,500,000</div></div>
+        <div><div class="sc-name">Mazda 2</div><div class="sc-sub">Automóvil · 1.5L · 2013 · Usado</div><div class="sc-price">$30,000,000</div><div class="sc-metrics"><span class="scm">44 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Confiable</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$41,500,000</div></div>
         <button class="btn-car" onclick="loadExample('mazda2')">Analizar este carro</button>
       </div>
       <div class="sponsored-card">
         <div class="car-img-ph" style="height:150px;display:flex"><span class="car-initial">ON</span></div>
-        <div><div class="sc-name">Chevrolet Onix</div><div class="sc-sub">Automóvil · 1.0T · 2022 · Usado</div><div class="sc-price">$58,000,000</div><div class="sc-metrics"><span class="scm">52 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Más vendido</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$62,400,000</div></div>
+        <div><div class="sc-name">Chevrolet Onix</div><div class="sc-sub">Automóvil · 1.0T · 2022 · Usado</div><div class="sc-price">$58,000,000</div><div class="sc-metrics"><span class="scm">52 km/gal</span><span class="scm">Mant. bajo</span><span class="scm">Más vendido</span></div><div class="sc-total-label">Costo neto 5 años (est.)</div><div class="sc-total">~$61,800,000</div></div>
         <button class="btn-car" onclick="loadExample('onix')">Analizar este carro</button>
       </div>
     </div>
@@ -1293,7 +1290,7 @@ let cascada  = null;  // categoría -> marca -> modelo -> variantes — carga al
 let soatData = null;
 let impData  = null;
 let aniosIdxListo = false;  // flag para saber si el filtrado fino está disponible
-const MAX_CARROS = 6;
+const MAX_CARROS = 3;
 let numSlots = 1;
 let tipoSlot = ['usado'];
 let defaults = { kmAnio:10000, cdtRate:0.12, ciudad:'bogota', anos:5 };
@@ -1937,23 +1934,24 @@ function getAvaluo(marca, linea, anio) {
 // ── Reventa ──────────────────────────────────────────────────
 // Pérdida anual (tasa logarítmica) = edad + tipo de carro + corrección propia del modelo. En pesos de hoy.
 // Ajustada por mínimos cuadrados regularizados con promedios publicados por año modelo: 49 modelos, dic 2026.
-// Comprobada prediciendo pares de años que el ajuste no vio (400 casos, 44 modelos): error medio 7 % con
-// corrección propia y 8 % sin ella; la regla anterior daba 10 %. Sin datos suficientes: marcas chinas y eléctricos.
+// Los saltos bruscos entre años seguidos (cambio de generación o de versiones, p. ej. RAV4 2020-2021) se separan:
+// no son depreciación. Comprobada prediciendo 267 pares de años que el ajuste no vio (42 modelos, sin saltos en medio):
+// error medio 4 % con corrección propia y 6 % sin ella. Sin datos suficientes: marcas chinas y eléctricos.
 const MARCAS_PREMIUM = ['AUDI','BMW','MERCEDES BENZ','MERCEDES-BENZ','PORSCHE','LAND ROVER','VOLVO','JAGUAR'];
 const REVENTA_MODELO = [   // [marca, referencia, corrección anual]; negativa = conserva mejor que su grupo
-  ['TOYOTA',/^COROLLA(?! CROSS)/,-0.0064],['TOYOTA',/^FORTUNER/,-0.0075],['TOYOTA',/^HILUX/,-0.0070],
-  ['TOYOTA',/RAV ?4/,0.0158],['TOYOTA',/PRADO/,0.0061],
-  ['MAZDA',/^3\b/,0.0001],['MAZDA',/^2\b/,0.0038],['MAZDA',/^CX-?5\b/,-0.0108],['MAZDA',/^CX-?30\b/,-0.0134],
-  ['HONDA',/^CR-?V/,0.0005],['SUZUKI',/^SWIFT/,0.0037],['SUZUKI',/^VITARA/,-0.0330],['SUBARU',/FORESTER/,0.0044],
-  ['NISSAN',/VERSA/,0.0103],['NISSAN',/MARCH/,-0.0022],['NISSAN',/QASHQAI/,-0.0045],['NISSAN',/FRONTIER/,0.0175],
-  ['KIA',/PICANTO/,-0.0100],['KIA',/SPORTAGE/,-0.0064],['KIA',/^RIO\b/,0.0081],['HYUNDAI',/TUCSON/,-0.0073],
-  ['CHEVROLET',/^ONIX/,-0.0033],['CHEVROLET',/^TRACKER/,-0.0064],['CHEVROLET',/^SPARK GT/,-0.0184],['CHEVROLET',/CAPTIVA/,0.0101],
-  ['RENAULT',/^DUSTER(?!.*OROCH)/,-0.0135],['RENAULT',/^LOGAN/,0.0017],['RENAULT',/^SANDERO/,-0.0039],['RENAULT',/KOLEOS/,0.0095],
-  ['FORD',/ESCAPE/,0.0090],['FORD',/EXPLORER/,0.0162],['PEUGEOT',/3008/,-0.0046],
-  ['VOLKSWAGEN',/JETTA/,0.0016],['VOLKSWAGEN',/\bGOL\b/,-0.0063],['VOLKSWAGEN',/TIGUAN/,-0.0008],
-  ['AUDI',/^Q3\b/,-0.0142],['AUDI',/^Q5\b/,0.0008],['AUDI',/^A3\b/,-0.0179],
-  ['BMW',/\bX1\b/,-0.0166],['BMW',/\bX3\b/,0.0088],['BMW',/^3[1-4]\d/,0.0024],
-  ['MERCEDES BENZ',/\bGLA/,-0.0045],['MERCEDES BENZ',/^C ?\d{2,3}/,0.0008],['VOLVO',/XC ?60/,0.0143],
+  ['TOYOTA',/^COROLLA(?! CROSS)/,0.0003],['TOYOTA',/^FORTUNER/,0.0126],['TOYOTA',/^HILUX/,-0.0057],
+  ['TOYOTA',/RAV ?4/,0.0059],['TOYOTA',/PRADO/,0.0040],
+  ['MAZDA',/^3\b/,-0.0010],['MAZDA',/^2\b/,-0.0075],['MAZDA',/^CX-?5\b/,-0.0113],['MAZDA',/^CX-?30\b/,-0.0122],
+  ['HONDA',/^CR-?V/,0.0098],['SUZUKI',/^SWIFT/,0.0057],['SUZUKI',/^VITARA/,-0.0267],['SUBARU',/FORESTER/,0.0139],
+  ['NISSAN',/VERSA/,0.0134],['NISSAN',/MARCH/,0.0021],['NISSAN',/QASHQAI/,0.0032],['NISSAN',/FRONTIER/,0.0057],
+  ['KIA',/PICANTO/,-0.0076],['KIA',/SPORTAGE/,-0.0026],['KIA',/^RIO\b/,0.0043],['HYUNDAI',/TUCSON/,-0.0012],
+  ['CHEVROLET',/^ONIX/,-0.0022],['CHEVROLET',/^TRACKER/,-0.0059],['CHEVROLET',/^SPARK GT/,-0.0134],['CHEVROLET',/CAPTIVA/,-0.0068],
+  ['RENAULT',/^DUSTER(?!.*OROCH)/,-0.0066],['RENAULT',/^LOGAN/,0.0060],['RENAULT',/^SANDERO/,0.0007],['RENAULT',/KOLEOS/,-0.0060],
+  ['FORD',/ESCAPE/,0.0050],['FORD',/EXPLORER/,0.0294],['PEUGEOT',/3008/,0.0002],
+  ['VOLKSWAGEN',/JETTA/,0.0004],['VOLKSWAGEN',/\bGOL\b/,-0.0015],['VOLKSWAGEN',/TIGUAN/,0.0017],
+  ['AUDI',/^Q3\b/,-0.0006],['AUDI',/^Q5\b/,0.0120],['AUDI',/^A3\b/,0.0002],
+  ['BMW',/\bX1\b/,-0.0111],['BMW',/\bX3\b/,0.0153],['BMW',/^3[1-4]\d/,-0.0012],
+  ['MERCEDES BENZ',/\bGLA/,-0.0149],['MERCEDES BENZ',/^C ?\d{2,3}/,0.0033],['VOLVO',/XC ?60/,-0.0028],
 ];
 const SEDAN_MEDIANO_RE = /^3\b|COROLLA|JETTA|CERATO|\bK3\b|SENTRA|CIVIC|CRUZE|OPTRA|ELANTRA|FOCUS|MEGANE|FLUENCE|LANCER|IMPREZA|GOLF|VENTO|\b[34]08\b/;
 function grupoReventa(marca, linea, cc, esSUV, esPickup) {
@@ -1963,10 +1961,10 @@ function grupoReventa(marca, linea, cc, esSUV, esPickup) {
   return 'resto';
 }
 function _tasaReventa(edad, grupo) {   // pérdida del año en que el carro llega a esa edad
-  let k = 0.0823 - (edad <= 1 ? 0.0227 : 0) - (edad <= 3 ? 0.0171 : 0) + (edad > 10 ? 0.0008 : 0) - (edad > 14 ? 0.0068 : 0);
-  if (grupo === 'premium') k += edad > 9 ? 0.0020 : 0.0303;
-  if (grupo === 'pequeno') k -= edad > 9 ? 0.0180 : 0.0219;
-  if (grupo === 'pickup')  k -= 0.0083;
+  let k = 0.0737 - (edad <= 1 ? 0.0275 : 0) - (edad <= 3 ? 0.0043 : 0) - (edad > 10 ? 0.0014 : 0) - (edad > 14 ? 0.0084 : 0);
+  if (grupo === 'premium') k += edad > 9 ? 0.0115 : 0.0177;
+  if (grupo === 'pequeno') k -= edad > 9 ? 0.0136 : 0.0175;
+  if (grupo === 'pickup')  k -= 0.0045;
   return k;
 }
 function calcularReventa(precioBase, anosProyeccion, c) {   // c: {marca, linea, anio, grupo, nuevo}
@@ -2475,6 +2473,7 @@ function renderResultados(res, skipScroll) {
   const maxC = Math.max(...res.map(r=>r.costoNeto));
   const solo = res.length === 1;
   const ganI = solo ? -1 : res.findIndex(r=>r.costoNeto===minC);
+  document.getElementById('btn-res-agregar').style.display = res.length >= MAX_CARROS ? 'none' : '';
   const tit = document.getElementById('res-titulo'); if (tit) tit.textContent = solo ? 'Lo que cuesta tener este carro' : 'Comparación de costo total';
   const cont  = document.getElementById('comp-cards'); cont.innerHTML='';
 
@@ -2496,7 +2495,7 @@ function renderResultados(res, skipScroll) {
   const fDiv = v => esMes ? Math.round(v/12) : v;
 
   // Equal vehicle column widths; CDT is narrower
-  const labelPct = res.length>3 ? 12 : res.length>2 ? 15 : 18, cdtPct = res.length>3 ? 12 : res.length>2 ? 16 : 18;
+  const labelPct = res.length>2 ? 15 : 18, cdtPct = res.length>2 ? 16 : 18;
   const vPct = ((100 - labelPct - cdtPct) / res.length).toFixed(1);
   const colgroup = `<colgroup><col style="width:${labelPct}%">${res.map(_=>`<col style="width:${vPct}%">`).join('')}<col style="width:${cdtPct}%"></colgroup>`;
 
