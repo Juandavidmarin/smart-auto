@@ -980,6 +980,11 @@ select:disabled{opacity:0.5;cursor:not-allowed}
 @media (max-width:430px){ .lbl-nw{ white-space:normal; } }
 .ss-tag.motor{ background:transparent; font-variant-numeric:tabular-nums; }
 .ss-tags{ display:flex; gap:4px; flex-shrink:0; }
+.car-slot:not(:last-child) .btn-remove-slot{display:none}
+.res-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.comp-summary-table.n4{min-width:980px}
+.comp-summary-table.n5{min-width:1160px}
+.comp-summary-table.n6{min-width:1340px}
 </style>
 </head>
 <body>
@@ -1058,8 +1063,8 @@ select:disabled{opacity:0.5;cursor:not-allowed}
     <div class="compare-card" id="compare-card">
       <div class="cc-header">
         <div>
-          <h3 class="cc-title">¿Qué opciones estás evaluando?</h3>
-          <p class="cc-subtitle">Agrega hasta 3 vehículos para comparar.</p>
+          <h3 class="cc-title">¿Qué carro estás evaluando?</h3>
+          <p class="cc-subtitle">Empieza con uno solo. Si quieres, agrega otros para compararlos.</p>
         </div>
       </div>
 
@@ -1102,67 +1107,23 @@ select:disabled{opacity:0.5;cursor:not-allowed}
           </div>
           <div class="slot-price-row">
             <div class="sl-field">
-              <label>Precio pedido <span class="tip" data-tip="El precio al que te lo están ofreciendo. No el de lista.">i</span></label>
-              <div class="input-money"><span class="input-pre">$</span><input type="text" class="sl-precio" placeholder="0" oninput="fmtMoney(this)"/></div>
+              <label>Precio pedido <span class="tip" data-tip="Te sugerimos un precio según el modelo y el año. Si ya sabes cuánto te piden, cámbialo.">i</span></label>
+              <div class="input-money"><span class="input-pre">$</span><input type="text" class="sl-precio" placeholder="0" oninput="precioEscrito(this)"/></div>
               <div class="avaluo-hint" id="avaluo-0"></div>
             </div>
             <div class="sl-field narrow slot-km" id="km-row-0">
-              <label>Km actuales <span class="tip" data-tip="Odómetro. Afecta la devaluación estimada.">i</span></label>
-              <div class="input-money"><input type="text" class="sl-km" placeholder="30,000" oninput="fmtNum(this)"/><span class="input-suf">km</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="car-slot" id="slot-1" data-slot="1">
-          <div class="slot-header">
-            <span class="slot-label">Opción 2</span>
-            <div class="slot-type-toggle">
-              <button class="type-btn active" onclick="setTipo(1,'usado')">Usado</button>
-              <button class="type-btn" onclick="setTipo(1,'nuevo')">Nuevo 0km</button>
-            </div>
-          </div>
-          <div class="slot-selector-grid">
-            <div class="sl-field">
-              <div class="sl-field-header"><label>Marca</label><button class="sl-reset-btn" id="reset-marca-1" onclick="resetCampo(1,'marca')" title="Limpiar">✕</button></div>
-              <div class="ss-wrap">
-                <input type="text" class="ss-input" id="inp-marca-1" placeholder="Buscar marca…" autocomplete="off" oninput="filtrarOpciones('marca',1)" onfocus="mostrarDropdown('marca',1)" onblur="cerrarDropdown('marca',1)" disabled>
-                <ul class="ss-list hidden" id="dd-marca-1"></ul>
-              </div>
-              <div class="sl-count" id="cnt-marca-1"></div>
-            </div>
-            <div class="sl-field">
-              <div class="sl-field-header"><label>Referencia</label><button class="sl-reset-btn" id="reset-modelo-1" onclick="resetCampo(1,'modelo')" title="Limpiar">✕</button></div>
-              <div class="ss-wrap">
-                <input type="text" class="ss-input" id="inp-modelo-1" placeholder="Primero elige marca" autocomplete="off" oninput="filtrarOpciones('modelo',1)" onfocus="mostrarDropdown('modelo',1)" onblur="cerrarDropdown('modelo',1)" disabled>
-                <ul class="ss-list hidden" id="dd-modelo-1"></ul>
-              </div>
-              <div class="sl-count" id="cnt-modelo-1"></div>
-            </div>
-            <div class="sl-field">
-              <div class="sl-field-header"><label>Año</label><button class="sl-reset-btn" id="reset-anio-1" onclick="resetCampo(1,'anio')" title="Limpiar año">✕</button></div>
-              <div class="sl-select-wrap"><select class="sl-anio" id="sel-anio-1" onchange="onAnioChange(1)" disabled><option value="">— Año —</option></select></div>
-              <div class="sl-count" id="cnt-anio-1"></div>
-            </div>
-          </div>
-          <div class="slot-price-row">
-            <div class="sl-field">
-              <label>Precio pedido <span class="tip" data-tip="El precio al que te lo están ofreciendo. No el de lista.">i</span></label>
-              <div class="input-money"><span class="input-pre">$</span><input type="text" class="sl-precio" placeholder="0" oninput="fmtMoney(this)"/></div>
-              <div class="avaluo-hint" id="avaluo-1"></div>
-            </div>
-            <div class="sl-field narrow slot-km" id="km-row-1">
-              <label>Km actuales <span class="tip" data-tip="Odómetro. Afecta la devaluación estimada.">i</span></label>
+              <label>Km actuales (opcional) <span class="tip" data-tip="Odómetro. Afecta la devaluación estimada.">i</span></label>
               <div class="input-money"><input type="text" class="sl-km" placeholder="30,000" oninput="fmtNum(this)"/><span class="input-suf">km</span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <button class="btn-add-car" id="btn-add-car" onclick="addCarSlot()">+ Agregar tercer carro</button>
+      <button class="btn-add-car" id="btn-add-car" onclick="addCarSlot()">+ Agregar otro carro para comparar</button>
 
       <div class="cc-footer">
         <p class="cc-note">Los costos se calculan con datos oficiales 2026: SOAT, impuesto vehicular, y avalúos de referencia.</p>
-        <button class="btn-primary btn-analyze" onclick="analizarTodo()">¡Comparar! →</button>
+        <button class="btn-primary btn-analyze" onclick="analizarTodo()">Ver cuánto cuesta →</button>
       </div>
 
       <div class="loading-overlay hidden" id="loading-overlay">
@@ -1185,9 +1146,10 @@ select:disabled{opacity:0.5;cursor:not-allowed}
     <div class="results-header">
       <div>
         <p class="results-eyebrow">Análisis completo · <span id="res-anos-label">5 años</span></p>
-        <h2 class="results-title">Comparación de costo total</h2>
+        <h2 class="results-title" id="res-titulo">Comparación de costo total</h2>
       </div>
-      <button class="btn-secondary" onclick="editarBusqueda()">↑ Editar búsqueda</button>
+      <div class="res-acciones"><button class="btn-secondary" onclick="editarBusqueda()">↑ Editar búsqueda</button>
+      <button class="btn-secondary" onclick="editarBusqueda();addCarSlot()">+ Agregar otro carro</button></div>
     </div>
 
     <!-- Toast supuestos -->
@@ -1231,7 +1193,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
     </div>
     <div class="comp-cards" id="comp-cards"></div>
     <div class="detail-wrapper">
-      <button class="btn-whatsapp" onclick="compartirWhatsApp()" style="width:100%;min-height:48px;background:#25D366;color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:600;cursor:pointer;margin-bottom:10px;font-family:inherit">📲 Compartir comparación por WhatsApp</button>
+      <button class="btn-whatsapp" onclick="compartirWhatsApp()" style="width:100%;min-height:48px;background:#25D366;color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:600;cursor:pointer;margin-bottom:10px;font-family:inherit">📲 Compartir por WhatsApp</button>
       <button class="detail-toggle" onclick="toggleDetail()" id="detail-toggle-btn"><span class="dt-icon">📊</span> Ver desglose completo por año y concepto ▾</button>
       <div class="detail-panel hidden" id="detail-panel">
         <div class="detail-table-wrapper">
@@ -1269,7 +1231,7 @@ select:disabled{opacity:0.5;cursor:not-allowed}
       <h2 class="section-title">El precio del carro<br/><em>es solo el comienzo.</em></h2>
     </div>
     <div class="how-grid">
-      <div class="how-card"><span class="how-num">01</span><div class="how-rule"></div><h4>Agrega tus opciones</h4><p>Hasta 3 carros, nuevos o usados, con su precio. Nada más que eso.</p></div>
+      <div class="how-card"><span class="how-num">01</span><div class="how-rule"></div><h4>Elige tu carro</h4><p>Uno solo o varios, nuevos o usados. Te sugerimos el precio y tú lo cambias si ya sabes cuánto piden.</p></div>
       <div class="how-card"><span class="how-num">02</span><div class="how-rule"></div><h4>Calculamos todo</h4><p>SOAT, impuesto vehicular, seguro, gasolina, mantenimiento y devaluación a 5 años con datos oficiales.</p></div>
       <div class="how-card"><span class="how-num">03</span><div class="how-rule"></div><h4>Vs. invertir el dinero</h4><p>Siempre comparamos contra el costo de oportunidad de invertir ese dinero</p></div>
     </div>
@@ -1330,17 +1292,18 @@ let cascada  = null;  // categoría -> marca -> modelo -> variantes — carga al
 let soatData = null;
 let impData  = null;
 let aniosIdxListo = false;  // flag para saber si el filtrado fino está disponible
-let numSlots = 2;
-let tipoSlot = ['usado','usado','usado'];
+const MAX_CARROS = 6;
+let numSlots = 1;
+let tipoSlot = ['usado'];
 let defaults = { kmAnio:10000, cdtRate:0.12, ciudad:'bogota', anos:5 };
 const GASOLINA = 16000;
 let _minAnio = 2005; // se actualiza al cargar vehiculos_anios.json
 
 // Estado del selector por slot: { marca, modelo, anio }
-let slotState = [{}, {}, {}];
+let slotState = [{}];
 // Opciones disponibles para los buscadores
-let _marcasDisponibles = [[], [], []];
-let _modelosDisponibles = [[], [], []];
+let _marcasDisponibles = [[]];
+let _modelosDisponibles = [[]];
 
 // ── Carga de datos ──────────────────────────────────────────
 async function cargarDatos() {
@@ -1431,7 +1394,7 @@ async function cargarDatos() {
         const totalModelos = Object.values(indice).reduce((a,b)=>a+b.length,0);
         setStatus('ok', `${totalMarcas} marcas · ${totalModelos.toLocaleString('es-CO')} modelos · desde ${_minAnio}`);
         // Refrescar selects de año si el usuario ya eligió algo
-        [0,1,2].forEach(i => { if (slotState[i]?.marca) poblarAnio(i); });
+        slotState.forEach((_, i) => { if (slotState[i]?.marca) poblarAnio(i); });
       })
       .catch(e => console.warn('Años no disponibles:', e));
 
@@ -1440,7 +1403,7 @@ async function cargarDatos() {
       .then(r => r.json())
       .then(d => {
         cascada = d;
-        [0,1,2].forEach(i => {
+        slotState.forEach((_, i) => {
           const st = slotState[i];
           if (st?.marca && st?.modelo && st?.anio) mostrarAvaluo(i);
         });
@@ -1506,7 +1469,7 @@ const ANIO_MODELO_MAX = new Date().getFullYear() + 1;      // modelos nuevos que
 const ANIOS_TODOS = Array.from({length: ANIO_MODELO_MAX-2002+1}, (_,i) => ANIO_MODELO_MAX-i);
 
 function inicializarSelectores() {
-  [0, 1].forEach(idx => {
+  [0].forEach(idx => {
     slotState[idx] = { marca: '', modelo: '', anio: '' };
     poblarMarca(idx);
     poblarModelo(idx);
@@ -1869,7 +1832,41 @@ function resetCampo(idx, campo) {
   actualizarSlot(idx);
 }
 
+// ── Precio sugerido ─────────────────────────────────────────
+// Avalúo oficial del Ministerio × relación típica entre precio publicado y avalúo.
+// Medida con 21 modelos contra precios promedio de CarPredict (dic 2026): 1,24 en 2021 y 1,25 en
+// modelo 2026 frente al avalúo 2025. Error típico cerca de 10 % (13 % en 2016), hasta 42 % en el peor caso.
+// Nuevo 0 km: 5 % más, visto en solo 4 modelos.
+const REL_MERCADO_AVALUO = 1.24;
+const REL_NUEVO_USADO = 1.05;
+const REL_PREMIUM_USADO = 1.05;   // europeas premium hasta 2025: solo Audi Q3 y BMW X1 (0,99 a 1,16)
+function precioSugerido(marca, modelo, anio, tipo) {
+  if (!cascada || !marca || !modelo || !anio) return null;
+  const dat = getAvaluo(marca, modelo, String(Math.min(parseInt(anio), TABLA_ANIO_MAX)));
+  if (!dat || dat.anioRef) return null;   // sin avalúo de ese año exacto no se sugiere nada
+  const premium = DEVAL_MULT[marca.toUpperCase()] === 1.0 && parseInt(anio) <= TABLA_ANIO_MAX;
+  return Math.round(dat.precio * (premium ? REL_PREMIUM_USADO : REL_MERCADO_AVALUO) * (tipo === 'nuevo' ? REL_NUEVO_USADO : 1) / 100000) * 100000;
+}
+function precioEscrito(inp) { inp.dataset.sugerido = ''; fmtMoney(inp); mostrarSugerencia(inp); }
+function mostrarSugerencia(inp) {
+  const caja = inp.closest('.sl-field');
+  let h = caja.querySelector('.sug-hint');
+  if (!h) { h = document.createElement('div'); h.className = 'avaluo-hint sug-hint'; inp.closest('.input-money').after(h); }
+  h.textContent = inp.dataset.sugerido ? 'Precio sugerido, es un estimado. Cámbialo si ya sabes cuánto piden.' : '';
+}
+function sugerirPrecio(idx) {
+  const inp = document.querySelector(`#slot-${idx} .sl-precio`);
+  if (!inp || (window._manual && window._manual[idx])) return;
+  if (inp.value && !inp.dataset.sugerido) return;   // lo que escribió la persona no se toca
+  const { marca, modelo, anio } = slotState[idx] || {};
+  const v = precioSugerido(marca, modelo, anio, tipoSlot[idx]);
+  inp.value = v ? v.toLocaleString('es-CO') : '';
+  inp.dataset.sugerido = v ? '1' : '';
+  mostrarSugerencia(inp);
+}
+
 function mostrarAvaluo(idx) {
+  sugerirPrecio(idx);
   const { marca, modelo, anio } = slotState[idx] || {};
   const el = document.getElementById(`avaluo-${idx}`);
   el.textContent = ''; el.className = 'avaluo-hint';
@@ -2145,6 +2142,7 @@ function calcular(c) {
     kmGalon:p.kmGalon, devaluacion:devalProm, traspaso, matricula,
     soat:soatVal, seguro, impuesto, gasolina, mant,
     costosAnu, totalOp, totalGast, reventa, costoNeto, cdtGanancia,
+    precioSugerido: man ? null : precioSugerido(marca, lineaMostrada, anio, tipo),
     avaluoFasecolda: av?.precio||null, avaluoAnioRef: av?.anioRef||null,
     cc, tipoVehiculo: soatCat, tipoLabel,
     km, kmEsperado, ajusteKm, esElectrico, precioKwh: PRECIO_KWH
@@ -2159,10 +2157,11 @@ function setTipo(idx, tipo) {
     (tipo==='nuevo'&&b.textContent.includes('Nuevo'))||(tipo==='usado'&&b.textContent.includes('Usado'))
   ));
   document.getElementById(`km-row-${idx}`)?.classList.toggle('hidden-km',tipo==='nuevo');
+  sugerirPrecio(idx);
 }
 
 function addCarSlot() {
-  if (numSlots>=3) return;
+  if (numSlots>=MAX_CARROS) return;
   const idx=numSlots;
   const cont=document.getElementById('car-slots');
   const sl=document.createElement('div'); sl.className='car-slot'; sl.id=`slot-${idx}`; sl.dataset.slot=idx;
@@ -2201,12 +2200,12 @@ function addCarSlot() {
     </div>
     <div class="slot-price-row">
       <div class="sl-field">
-        <label>Precio pedido <span class="tip" data-tip="El precio al que te lo están ofreciendo.">i</span></label>
-        <div class="input-money"><span class="input-pre">$</span><input type="text" class="sl-precio" placeholder="0" oninput="fmtMoney(this)"/></div>
+        <label>Precio pedido <span class="tip" data-tip="Te sugerimos un precio según el modelo y el año. Si ya sabes cuánto te piden, cámbialo.">i</span></label>
+        <div class="input-money"><span class="input-pre">$</span><input type="text" class="sl-precio" placeholder="0" oninput="precioEscrito(this)"/></div>
         <div class="avaluo-hint" id="avaluo-${idx}"></div>
       </div>
       <div class="sl-field narrow slot-km" id="km-row-${idx}">
-        <label>Km actuales</label>
+        <label>Km actuales (opcional)</label>
         <div class="input-money"><input type="text" class="sl-km" placeholder="30,000" oninput="fmtNum(this)"/><span class="input-suf">km</span></div>
       </div>
     </div>`;
@@ -2217,14 +2216,14 @@ function addCarSlot() {
   _marcasDisponibles[idx] = [];
   _modelosDisponibles[idx] = [];
   numSlots++;
-  document.getElementById('btn-add-car').classList.toggle('disabled', numSlots>=3);
+  document.getElementById('btn-add-car').classList.toggle('disabled', numSlots>=MAX_CARROS);
   if (indice) poblarMarca(idx);
 }
 
 function removeCarSlot(idx) {
   if (window._manual) window._manual[idx] = false;
   document.getElementById(`slot-${idx}`)?.remove();
-  numSlots = Math.max(2, numSlots-1);
+  numSlots = Math.max(1, numSlots-1);
   slotState[idx] = { marca:'', modelo:'', anio:'' };
   _marcasDisponibles[idx] = [];
   _modelosDisponibles[idx] = [];
@@ -2273,6 +2272,8 @@ function abrirManualDesde(idx, campo) {
   else { if (mm) mm.value = marcaSel; if (mo) mo.value = typed; }
 }
 function setManual(idx, on) {
+  const pi = document.querySelector(`#slot-${idx} .sl-precio`);
+  if (on && pi?.dataset.sugerido) { pi.value = ''; pi.dataset.sugerido = ''; mostrarSugerencia(pi); }
   window._manual[idx] = on;
   const sl = document.getElementById(`slot-${idx}`); if (!sl) return;
   sl.querySelector('.slot-selector-grid')?.classList.toggle('hidden', on);
@@ -2282,7 +2283,7 @@ function setManual(idx, on) {
   if (hint) { hint.textContent = on ? 'El precio pedido se usará como avalúo' : ''; hint.className = 'avaluo-hint'; if (!on) mostrarAvaluo(idx); }
   if (on) setTimeout(() => document.getElementById(`man-marca-${idx}`)?.focus(), 50);
 }
-document.addEventListener('DOMContentLoaded', () => { [0,1,2].forEach(prepararManual); });
+document.addEventListener('DOMContentLoaded', () => { prepararManual(0); });
 
 // ── Supuestos toast ───────────────────────────────────────────
 function toggleSupuestosToast() {
@@ -2355,7 +2356,8 @@ function analizarTodo() {
     }
     const precio=parseInt((sl.querySelector('.sl-precio').value||'').replace(/\D/g,''));
     const km    =parseInt((sl.querySelector('.sl-km')?.value||'').replace(/\D/g,''))||0;
-    if(!marca||!linea||!anio||!precio){shake(sl);mostrarError(sl,'Completa todos los campos.');return;}
+    if(!marca||!linea||!anio){shake(sl);mostrarError(sl,'Elige marca, referencia y año.');return;}
+    if(!precio){shake(sl);mostrarError(sl, cascada||esManual ? 'Escribe el precio: no tenemos uno para sugerirte.' : 'Estamos cargando el precio sugerido. Espera unos segundos o escríbelo.');return;}
     carros.push({marca,linea,anio,precio,km,tipo:tipoSlot[i],manual});
   }
   if(!carros.length) return;
@@ -2386,9 +2388,11 @@ function generarProsContras(resultados, anos) {
     const marca  = r.marca?.toUpperCase() || nombre.toUpperCase();
 
     // ── Económico ──
-    if (r.costoNeto === Math.min(...resultados.map(x=>x.costoNeto))) {
+    if (resultados.length < 2) {
+      // un solo carro: no hay contra qué comparar
+    } else if (r.costoNeto === Math.min(...resultados.map(x=>x.costoNeto))) {
       const diff = Math.abs(r.costoNeto - masCaro.costoNeto);
-      pros.push(`Más económico: ahorra ${fmtCOP(diff)} en ${anos} años frente a la otra opción`);
+      pros.push(`Más económico: ahorra ${fmtCOP(diff)} en ${anos} años frente a ${resultados.length > 2 ? 'la opción más cara' : 'la otra opción'}`);
     } else {
       const diff = Math.abs(r.costoNeto - masBarato.costoNeto);
       cons.push(`Cuesta ${fmtCOP(diff)} más en ${anos} años que la opción más económica`);
@@ -2420,11 +2424,12 @@ function generarProsContras(resultados, anos) {
     }
 
     // ── Avalúo vs precio ──
-    if (r.avaluoFasecolda && r.precio < r.avaluoFasecolda * 0.93) {
-      const pct = Math.round((1 - r.precio/r.avaluoFasecolda) * 100);
-      pros.push(`Precio ${pct}% por debajo del avalúo oficial — posiblemente buen negocio`);
-    } else if (r.avaluoFasecolda && r.precio > r.avaluoFasecolda * 1.07) {
-      cons.push(`Precio por encima del avalúo oficial — vale negociar`);
+    // Se compara con el precio sugerido y no con el avalúo, que suele estar 20 % por debajo del mercado
+    const sug = r.precioSugerido;
+    if (sug && r.precio < sug * 0.85) {
+      pros.push(`Precio ${Math.round((1 - r.precio/sug) * 100)} % por debajo de nuestro estimado. Revisa bien su estado antes de decidir`);
+    } else if (sug && r.precio > sug * 1.15) {
+      cons.push(`Precio ${Math.round((r.precio/sug - 1) * 100)} % por encima de nuestro estimado. Vale negociar`);
     }
 
     // ── Kilometraje ──
@@ -2464,7 +2469,9 @@ function renderResultados(res, skipScroll) {
   const anos = defaults.anos || 5;
   const minC = Math.min(...res.map(r=>r.costoNeto));
   const maxC = Math.max(...res.map(r=>r.costoNeto));
-  const ganI = res.findIndex(r=>r.costoNeto===minC);
+  const solo = res.length === 1;
+  const ganI = solo ? -1 : res.findIndex(r=>r.costoNeto===minC);
+  const tit = document.getElementById('res-titulo'); if (tit) tit.textContent = solo ? 'Lo que cuesta tener este carro' : 'Comparación de costo total';
   const cont  = document.getElementById('comp-cards'); cont.innerHTML='';
 
   // Tooltips por variable
@@ -2476,7 +2483,7 @@ function renderResultados(res, skipScroll) {
     gasolina: `Calculado con ${kmAnioFmt} km al año y gasolina corriente a $16.000 por galón. El rendimiento estimado varía según el motor del vehículo. Puedes cambiar los km/año en Supuestos.`,
     mantenimiento: `Aceite, filtros, frenos, llantas y revisiones del año. Las marcas europeas premium cuestan más por repuestos importados. Los eléctricos cuestan cerca de 45 % menos: no tienen aceite de motor, filtros ni embrague, y gastan menos frenos.`,
     reventa: `Lo que podrías recibir al vender, en pesos de hoy. En los primeros cinco años depende de la marca: las japonesas y coreanas pierden menos que las europeas premium. Después baja cerca de 7 % por año. En usados también cuenta el kilometraje: más de 12.000 km por año de uso baja el valor y menos lo sube un poco.`,
-    avaluo: `Valor oficial del Ministerio de Transporte para ese modelo y año; sobre él se cobra el impuesto. Si el precio pedido está por debajo, puede ser buena oportunidad; si está por encima, vale negociar.`,
+    avaluo: `Valor oficial del Ministerio de Transporte para ese modelo y año; sobre él se cobra el impuesto. Suele estar cerca de 20 % por debajo del precio de mercado.`,
   };;
 
   const ref = res.reduce((a,b)=>a.precio<b.precio?a:b);
@@ -2485,7 +2492,7 @@ function renderResultados(res, skipScroll) {
   const fDiv = v => esMes ? Math.round(v/12) : v;
 
   // Equal vehicle column widths; CDT is narrower
-  const labelPct = res.length>2 ? 15 : 18, cdtPct = res.length>2 ? 16 : 18;
+  const labelPct = res.length>3 ? 12 : res.length>2 ? 15 : 18, cdtPct = res.length>3 ? 12 : res.length>2 ? 16 : 18;
   const vPct = ((100 - labelPct - cdtPct) / res.length).toFixed(1);
   const colgroup = `<colgroup><col style="width:${labelPct}%">${res.map(_=>`<col style="width:${vPct}%">`).join('')}<col style="width:${cdtPct}%"></colgroup>`;
 
@@ -2586,7 +2593,7 @@ function renderResultados(res, skipScroll) {
 
   tBody += `<tr class="cst-total"><td>Resultado neto · ${anos} años</td>`;
   res.forEach((r,i) => {
-    const isWin = r.costoNeto === minC;
+    const isWin = !solo && r.costoNeto === minC;
     tBody += `<td class="cst-col-veh${isWin?' cst-total-win':''}">-${fmtCOP(r.costoNeto)}</td>`;
   });
   tBody += `<td class="cst-col-cdt cst-total-win">+${fmtCOP(ref.cdtGanancia)}</td></tr>`;
@@ -2626,7 +2633,7 @@ function renderResultados(res, skipScroll) {
     const detailEl = document.querySelector('.detail-wrapper') || insightsEl.children[2];
     insightsEl.insertBefore(insightsBlock, detailEl);
   }
-  insightsBlock.innerHTML = Object.values(prosContrasData).map(({nombre, pros, cons}) => `
+  insightsBlock.innerHTML = Object.values(prosContrasData).filter(x => x.pros.length || x.cons.length).map(({nombre, pros, cons}) => `
     <div class="pc-card">
       <div class="pc-header">${nombre}</div>
       <div class="pc-body">
@@ -2770,7 +2777,8 @@ function loadExample(key) {
       if (anioMatch) { anioSel.value = anioMatch.value; slotState[0].anio = anioMatch.value; }
       mostrarAvaluo(0);
       const sl = document.getElementById('slot-0');
-      sl.querySelector('.sl-precio').value = ej.precio.toLocaleString('es-CO');
+      const inpP = sl.querySelector('.sl-precio');
+      inpP.value = ej.precio.toLocaleString('es-CO'); inpP.dataset.sugerido = ''; mostrarSugerencia(inpP);
       setTipo(0, ej.tipo);
       if (ej.tipo==='usado' && sl.querySelector('.sl-km')) sl.querySelector('.sl-km').value = ej.km.toLocaleString('es-CO');
     }, 50);
@@ -2934,7 +2942,7 @@ function calcularCombustible(rendimiento, kmAnio, precioGal, precioKwh) {
 function guardarEstado() {
   try {
     const estado = { slots: [], anos: document.getElementById('def-anos')?.value, km: document.getElementById('def-km')?.value };
-    for (let i=0;i<3;i++) {
+    for (let i=0;i<numSlots;i++) {
       const sl = document.getElementById(`slot-${i}`);
       if (!sl) continue;
       estado.slots.push({
@@ -2942,7 +2950,7 @@ function guardarEstado() {
         marca: slotState[i]?.marca || '',
         modelo: slotState[i]?.modelo || '',
         anio: slotState[i]?.anio || '',
-        precio: sl.querySelector('.sl-precio')?.value || '',
+        precio: sl.querySelector('.sl-precio')?.dataset.sugerido ? '' : (sl.querySelector('.sl-precio')?.value || ''),
         km: sl.querySelector('.sl-km')?.value || '',
         tipo: tipoSlot[i] || 'usado'
       });
@@ -2960,36 +2968,19 @@ function restaurarEstado() {
     if (estado.km && document.getElementById('def-km')) document.getElementById('def-km').value = estado.km;
     (estado.slots||[]).forEach(s => {
       if (!s.marca) return;
-      if (s.idx >= 2 && !document.getElementById(`slot-${s.idx}`)) addCarSlot();
-      const sel = document.getElementById(`sel-marca-${s.idx}`);
-      const inp = document.getElementById(`inp-marca-${s.idx}`);
-      if (sel && s.marca) {
-        sel.value = s.marca;
-        if (inp) inp.value = s.marca;
-        slotState[s.idx] = { marca: s.marca, modelo: '', anio: '' };
-        actualizarSlot(s.idx);
-        // Restaurar modelo tras poblar
-        setTimeout(() => {
-          const selM = document.getElementById(`sel-modelo-${s.idx}`);
-          const inpM = document.getElementById(`inp-modelo-${s.idx}`);
-          if (selM && s.modelo) {
-            selM.value = s.modelo;
-            if (inpM) inpM.value = s.modelo;
-            slotState[s.idx].modelo = s.modelo;
-            actualizarSlot(s.idx);
-            setTimeout(() => {
-              const selA = document.getElementById(`sel-anio-${s.idx}`);
-              if (selA && s.anio) { selA.value = s.anio; slotState[s.idx].anio = s.anio; actualizarSlot(s.idx); }
-            }, 80);
-          }
-        }, 80);
-      }
+      while (numSlots <= s.idx && numSlots < MAX_CARROS) addCarSlot();
+      const inp = document.getElementById(`inp-marca-${s.idx}`), inpM = document.getElementById(`inp-modelo-${s.idx}`);
+      if (!inp || !indice[s.marca]) return;
+      slotState[s.idx] = { marca: s.marca, modelo: s.modelo, anio: s.anio };
+      inp.value = s.marca;
+      if (inpM) inpM.value = s.modelo;
       const sl = document.getElementById(`slot-${s.idx}`);
       if (sl) {
         if (s.precio) sl.querySelector('.sl-precio').value = s.precio;
         if (s.km) sl.querySelector('.sl-km').value = s.km;
         if (s.tipo === 'nuevo') setTipo(s.idx, 'nuevo');
       }
+      actualizarSlot(s.idx);
     });
   } catch(e) {}
 }
@@ -3002,11 +2993,11 @@ function compartirWhatsApp() {
   let msg = `🚗 *Comparación SmartAuto* (${anos} años)%0A%0A`;
   res.forEach((r, i) => {
     msg += `*${i+1}. ${r.nombre} ${r.anio}*%0A`;
-    msg += `Precio: $${fmtCOP(r.precio)}%0A`;
-    msg += `Costo total real: $${fmtCOP(r.costoNeto)}%0A%0A`;
+    msg += `Precio: ${fmtCOP(r.precio)}%0A`;
+    msg += `Costo total real: ${fmtCOP(r.costoNeto)}%0A%0A`;
   });
   const masBarato = res.reduce((a,b) => a.costoNeto < b.costoNeto ? a : b);
-  msg += `✅ Más económico: *${masBarato.nombre}*%0A%0A`;
+  if (res.length > 1) msg += `✅ Más económico: *${masBarato.nombre}*%0A%0A`;
   msg += `Compara el tuyo en: smart-auto-two.vercel.app/prueba.html`;
   window.open(`https://wa.me/?text=${msg}`, '_blank');
 }
